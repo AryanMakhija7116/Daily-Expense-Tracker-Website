@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Aryan Makhija">
+    <title>Records - Daily Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- When the page loads, showRecords() fills the table -->
+<body onload="showRecords()">
+
+    <!-- Header: university image and name -->
+    <header>
+        <img src="images/geu.jpg" alt="Graphic Era University">
+        <div>
+            <h1>GRAPHIC ERA UNIVERSITY</h1>
+            <p>Daily Expense Tracker</p>
+        </div>
+    </header>
+
+    <!-- Menu: links to all pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="add-expense.html">Add Expense</a>
+        <a href="records.html" class="active">Records</a>
+        <a href="summary.html">Summary</a>
+    </nav>
+
+    <!-- Moving text line: direction="right" moves it from left to right, scrollamount is the speed -->
+    <marquee direction="right" scrollamount="8">
+        Welcome to Daily Expense Tracker &nbsp; | &nbsp; Write down your daily expenses &nbsp; | &nbsp; Check your total and summary &nbsp; | &nbsp; Save money every day!
+    </marquee>
+
+    <main>
+
+        <section class="box">
+            <h2>Expense Records</h2>
+
+            <!-- Filters: when a choice changes, showRecords() runs again -->
+            <div class="filters">
+                <div>
+                    <label for="filterCategory">Category</label>
+                    <select id="filterCategory" onchange="showRecords()">
+                        <option value="All">All</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Study">Study</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="filterDate">Date</label>
+                    <input type="date" id="filterDate" onchange="showRecords()">
+                </div>
+            </div>
+            <button onclick="showAll()">Show All</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Date</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="recordList">
+                </tbody>
+            </table>
+
+            <p>Entries shown: <b id="shownCount">0</b></p>
+            <p>Total: <b id="shownTotal">&#8377;0.00</b></p>
+        </section>
+
+        <section class="box">
+            <h2>View One Expense</h2>
+            <p>Type the entry number (No.) from the table and click View.</p>
+            <input type="number" id="entryNumber" placeholder="e.g. 3">
+            <button onclick="viewExpense()">View</button>
+            <p id="entryDetails"></p>
+        </section>
+
+        <section class="box">
+            <h2>My Added Expenses</h2>
+            <p>Expenses you add on the Add Expense page are saved in this browser and shown in the table above (after the 10 sample expenses).</p>
+            <button onclick="deleteMyExpenses()">Delete my added expenses</button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Note: All expenses shown on this website are sample personal entries made for practice.</p>
+        <p>Made by Aryan Makhija | Section P | Roll No. 13</p>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

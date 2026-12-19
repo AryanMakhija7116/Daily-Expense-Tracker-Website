@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Aryan Makhija">
+    <title>Summary - Daily Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- When the page loads, showSummary() calculates all numbers -->
+<body onload="showSummary()">
+
+    <!-- Header: university image and name -->
+    <header>
+        <img src="images/geu.jpg" alt="Graphic Era University">
+        <div>
+            <h1>GRAPHIC ERA UNIVERSITY</h1>
+            <p>Daily Expense Tracker</p>
+        </div>
+    </header>
+
+    <!-- Menu: links to all pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="add-expense.html">Add Expense</a>
+        <a href="records.html">Records</a>
+        <a href="summary.html" class="active">Summary</a>
+    </nav>
+
+    <!-- Moving text line: direction="right" moves it from left to right, scrollamount is the speed -->
+    <marquee direction="right" scrollamount="8">
+        Welcome to Daily Expense Tracker &nbsp; | &nbsp; Write down your daily expenses &nbsp; | &nbsp; Check your total and summary &nbsp; | &nbsp; Save money every day!
+    </marquee>
+
+    <main>
+
+        <section class="box">
+            <h2>Expense Summary</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Spent</h3>
+                    <p id="total"></p>
+                </div>
+                <div class="card">
+                    <h3>Number of Entries</h3>
+                    <p id="count"></p>
+                </div>
+                <div class="card">
+                    <h3>Highest Expense</h3>
+                    <p id="highest"></p>
+                </div>
+                <div class="card">
+                    <h3>Average per Day</h3>
+                    <p id="average"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="box">
+            <h2>Category-wise Summary</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Food</td>
+                        <td id="foodTotal"></td>
+                    </tr>
+                    <tr>
+                        <td>Travel</td>
+                        <td id="travelTotal"></td>
+                    </tr>
+                    <tr>
+                        <td>Study</td>
+                        <td id="studyTotal"></td>
+                    </tr>
+                    <tr>
+                        <td>Other</td>
+                        <td id="otherTotal"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Note: All expenses shown on this website are sample personal entries made for practice.</p>
+        <p>Made by Aryan Makhija | Section P | Roll No. 13</p>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

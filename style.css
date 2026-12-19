@@ -1,0 +1,240 @@
+/* Daily Expense Tracker - style.css
+   Made by Aryan Makhija (Section P, Roll No. 13)
+   This one file gives the same look to all 4 pages. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #f2f2f2;
+    color: black;
+}
+
+/* Header: image and title in one row (flexbox) */
+header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #222222;
+    color: white;
+    padding: 8px 15px;
+}
+
+header img {
+    height: 75px;
+    border: 2px solid white;
+    border-radius: 4px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+header p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Menu: links in one row (flexbox) */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #444444;
+}
+
+nav a {
+    padding: 8px 14px;
+    color: white;
+    text-decoration: none;
+}
+
+/* pseudo-class: when the mouse is over a link */
+nav a:hover {
+    background-color: #666666;
+}
+
+/* the page that is open now */
+nav a.active {
+    background-color: black;
+}
+
+/* Moving text line below the menu */
+marquee {
+    display: block;
+    background-color: #333333;
+    color: #f2f2f2;
+    padding: 5px;
+    font-size: 13px;
+    border-top: 1px solid #555555;
+}
+
+/* Main area and white boxes */
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 15px;
+}
+
+.box {
+    background-color: white;
+    border: 1px solid #cccccc;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+/* Cards: 2 columns (grid) */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.card {
+    background-color: #fafafa;
+    border: 1px solid #cccccc;
+    padding: 8px;
+}
+
+.card h3 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.card p {
+    margin: 0;
+}
+
+/* Form */
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+/* pseudo-element: adds a red star after required labels */
+.required::after {
+    content: " *";
+    color: red;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 250px;
+    padding: 4px;
+    margin-top: 3px;
+    font-size: 14px;
+    border: 1px solid gray;
+}
+
+/* pseudo-class: the box the user is typing in */
+input:focus,
+select:focus {
+    border: 1px solid black;
+    background-color: #ffffee;
+}
+
+input[type="submit"],
+input[type="reset"],
+button {
+    margin-top: 10px;
+    padding: 4px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* message colours (class is set by JavaScript) */
+.error {
+    color: red;
+}
+
+.success {
+    color: green;
+}
+
+/* Filters on records page (flexbox) */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filters label {
+    margin-top: 0;
+}
+
+.filters select,
+.filters input {
+    width: 150px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    border: 1px solid #999999;
+    padding: 5px;
+    text-align: left;
+}
+
+th {
+    background-color: #dddddd;
+}
+
+/* pseudo-class: every second row gets a light grey colour */
+tbody tr:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+/* Footer */
+footer {
+    background-color: #222222;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+}
+
+footer p {
+    margin: 3px;
+}
+
+footer a {
+    color: white;
+}
+
+/* Small screens (mobile) */
+@media screen and (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    header img {
+        height: 65px;
+    }
+
+    main {
+        padding: 8px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

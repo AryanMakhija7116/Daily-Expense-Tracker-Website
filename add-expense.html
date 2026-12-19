@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Aryan Makhija">
+    <title>Add Expense - Daily Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header: university image and name -->
+    <header>
+        <img src="images/geu.jpg" alt="Graphic Era University">
+        <div>
+            <h1>GRAPHIC ERA UNIVERSITY</h1>
+            <p>Daily Expense Tracker</p>
+        </div>
+    </header>
+
+    <!-- Menu: links to all pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="add-expense.html" class="active">Add Expense</a>
+        <a href="records.html">Records</a>
+        <a href="summary.html">Summary</a>
+    </nav>
+
+    <!-- Moving text line: direction="right" moves it from left to right, scrollamount is the speed -->
+    <marquee direction="right" scrollamount="8">
+        Welcome to Daily Expense Tracker &nbsp; | &nbsp; Write down your daily expenses &nbsp; | &nbsp; Check your total and summary &nbsp; | &nbsp; Save money every day!
+    </marquee>
+
+    <main>
+
+        <!-- The form. When it is submitted, addExpense() in script.js runs
+             and saves the expense, so it also shows on the Records and Summary pages. -->
+        <section class="box">
+            <h2>Add a New Expense</h2>
+
+            <form id="expenseForm" onsubmit="return addExpense()">
+
+                <label for="title" class="required">Expense Title</label>
+                <input type="text" id="title" placeholder="e.g. Canteen lunch">
+
+                <label for="amount" class="required">Amount (&#8377;)</label>
+                <input type="number" id="amount" step="0.01" placeholder="e.g. 120">
+
+                <label for="date" class="required">Date</label>
+                <input type="date" id="date">
+
+                <label for="category" class="required">Category</label>
+                <select id="category">
+                    <option value="">-- Select --</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+                <br>
+
+                <input type="submit" value="Add Expense">
+                <input type="reset" value="Clear">
+            </form>
+
+            <!-- Error or success message is shown here -->
+            <p id="message"></p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Note: All expenses shown on this website are sample personal entries made for practice.</p>
+        <p>Made by Aryan Makhija | Section P | Roll No. 13</p>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
